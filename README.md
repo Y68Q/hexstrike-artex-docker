@@ -113,6 +113,19 @@ docker compose up -d
 
 System → MCP → add an HTTP/SSE server, URL: \`http://<your-docker-gateway-ip>:8889/mcp\`
 
+
+## Browser MCP (Playwright)
+
+A separate `playwright-mcp` service runs Microsoft's Playwright MCP server on port 8931,
+giving ARTEX a real, interactive headless browser for verifying JavaScript-dependent
+findings like DOM-based XSS, which `curl` and static analysis alone can't catch.
+
+In ARTEX's System → MCP panel, add an HTTP/SSE server pointing to:
+`http://<your-docker-gateway-ip>:8931/mcp`
+
+This runs as its own lightweight container (`node:20-slim`) rather than being bundled into
+the HexStrike container, since it needs to survive independently and keeps concerns separated.
+
 ## Known limitations
 
 - Ghidra's bundled XML export script (\`ExportXml.java\`) isn't present in Ghidra 12.2;
