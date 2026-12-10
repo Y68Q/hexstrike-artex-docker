@@ -8633,13 +8633,14 @@ cve_intelligence = CVEIntelligenceManager()
 exploit_generator = AIExploitGenerator()
 vulnerability_correlator = VulnerabilityCorrelator()
 
-def execute_command(command: str, use_cache: bool = True) -> Dict[str, Any]:
+def execute_command(command: str, use_cache: bool = True, timeout: int = None) -> Dict[str, Any]:
     """
     Execute a shell command with enhanced features
 
     Args:
         command: The command to execute
         use_cache: Whether to use caching for this command
+        timeout: Optional override for the command's execution timeout in seconds
 
     Returns:
         A dictionary containing the stdout, stderr, return code, and metadata
@@ -8652,9 +8653,11 @@ def execute_command(command: str, use_cache: bool = True) -> Dict[str, Any]:
             return cached_result
 
     # Execute command
-    executor = EnhancedCommandExecutor(command)
+    if timeout is not None:
+        executor = EnhancedCommandExecutor(command, timeout=timeout)
+    else:
+        executor = EnhancedCommandExecutor(command)
     result = executor.execute()
-
     # Cache successful results
     if use_cache and result.get("success", False):
         cache.set(command, {}, result)

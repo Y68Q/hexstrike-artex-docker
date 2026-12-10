@@ -274,7 +274,7 @@ def setup_mcp_server(hexstrike_client: HexStrikeClient) -> FastMCP:
     Returns:
         Configured FastMCP instance
     """
-    mcp = FastMCP("hexstrike-ai-mcp")
+    mcp = FastMCP("hexstrike-ai-mcp", host="0.0.0.0", port=8889)
 
     # ============================================================================
     # CORE NETWORK SCANNING TOOLS
@@ -5459,7 +5459,7 @@ def main():
         mcp = setup_mcp_server(hexstrike_client)
         logger.info("🚀 Starting HexStrike AI MCP server")
         logger.info("🤖 Ready to serve AI agents with enhanced cybersecurity capabilities")
-        mcp.run()
+        mcp.run(transport="streamable-http")
     except Exception as e:
         logger.error(f"💥 Error starting MCP server: {str(e)}")
         import traceback

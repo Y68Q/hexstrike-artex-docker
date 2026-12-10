@@ -1,0 +1,7 @@
+.env
+*.log
+build*.log
+__pycache__/
+*.pyc
+pip_errors.txt
+final_inventory.txt

@@ -1,0 +1,23 @@
+services:
+  hexstrike:
+    build: .
+    container_name: hexstrike
+    command: bash -c "python3 /opt/hexstrike/hexstrike_server.py --port 8888 & sleep 3 && python3 /opt/hexstrike/hexstrike_mcp.py --server http://127.0.0.1:8888 & wait"
+    restart: unless-stopped
+    ports:
+      - "8889:8889"
+      - "8888:8888"
+      - "8888:8888"
+    volumes:
+      - ./:/opt/hexstrike/
+    env_file:
+      - .env
+    environment:
+      - TZ=Europe/Warsaw
+      - WPSCAN_API_TOKEN=${WPSCAN_API_TOKEN}
+    cap_add:
+      - NET_RAW
+      - NET_ADMIN
+    # Jeśli chcesz, możesz dodać:
+    # network_mode: "host"
+    # cap_add: [ "NET_ADMIN", "NET_RAW" ]
