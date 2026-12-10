@@ -7,7 +7,6 @@ services:
     ports:
       - "8889:8889"
       - "8888:8888"
-      - "8888:8888"
     volumes:
       - ./:/opt/hexstrike/
     env_file:
@@ -21,3 +20,10 @@ services:
     # Jeśli chcesz, możesz dodać:
     # network_mode: "host"
     # cap_add: [ "NET_ADMIN", "NET_RAW" ]
+  playwright-mcp:
+    image: node:20-slim
+    container_name: playwright-mcp
+    restart: unless-stopped
+    ports:
+      - "8931:8931"
+    command: bash -c "npx -y playwright install --with-deps chromium && npx -y @playwright/mcp@latest --port 8931 --headless --browser chromium --host 0.0.0.0"
