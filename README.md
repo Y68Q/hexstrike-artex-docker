@@ -1,3 +1,23 @@
+<div align="center">
+
+<img src="assets/hexstrike-logo.png" alt="HexStrike AI Logo" width="220" style="margin-bottom: 20px;"/>
+
+# HexStrike AI MCP Agents v6.0
+### AI-Powered MCP Cybersecurity Automation Platform, ARTEX-ready fork
+
+[![Python](https://img.shields.io/badge/Python-3.8%2B-blue.svg)](https://www.python.org/)
+[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Security](https://img.shields.io/badge/Security-Penetration%20Testing-red.svg)](https://github.com/0x4m4/hexstrike-ai)
+[![MCP](https://img.shields.io/badge/MCP-Compatible-purple.svg)](https://github.com/0x4m4/hexstrike-ai)
+[![Fork](https://img.shields.io/badge/Fork%20of-0x4m4%2Fhexstrike--ai-blue.svg)](https://github.com/0x4m4/hexstrike-ai)
+
+**A fixed, ARTEX-integrated fork of HexStrike AI** — original project by
+[OTT Cybersecurity LLC](https://overthetop.ae/), MIT licensed.
+
+</div>
+
+---
+
 # HexStrike AI, fixed for ARTEX integration
 
 A working fork of [0x4m4/hexstrike-ai](https://github.com/0x4m4/hexstrike-ai) (MIT licensed),
